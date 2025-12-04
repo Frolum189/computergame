@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Battle RPG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-console">
+
+    <div class="battle-scene">
+        <div class="background-layer"></div>
+
+        <div class="character-area hero-area">
+            <div class="damage-floater" id="hero-damage"></div>
+            <div class="sprite hero" id="hero-sprite"></div>
+        </div>
+
+        <div class="character-area enemy-area">
+            <div class="damage-floater" id="enemy-damage"></div>
+            <div class="sprite enemy" id="enemy-sprite"></div>
+        </div>
+    </div>
+
+    <div class="ui-panel">
+
+        <div class="stats-box">
+            <div class="stat-row">
+                <span>HERO</span>
+                <div class="bar-container">
+                    <div class="hp-bar" id="hero-hp" style="width: 100%;"></div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <span>ENEMY</span>
+                <div class="bar-container">
+                    <div class="hp-bar" id="enemy-hp" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dialog-box" id="battle-log">
+            Враг появился! Ваш ход...
+        </div>
+
+        <div class="action-menu">
+            <button class="btn" onclick="playerAttack()">АТАКА</button>
+            <button class="btn" onclick="openInventory()">СУМКА</button>
+            <button class="btn" onclick="castMagic()">МАГИЯ</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

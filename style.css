@@ -1,0 +1,126 @@
+/* style.css */
+body {
+    background-color: #202020;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Press Start 2P', cursive; /* Пиксельный шрифт */
+}
+
+#game-console {
+    width: 800px;
+    height: 600px;
+    background: #000;
+    border: 4px solid #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* --- СЦЕНА --- */
+.battle-scene {
+    flex: 2; /* Занимает 2/3 экрана */
+    background: #364258; /* Цвет неба или картинка url('forest.png') */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 50px 40px 50px; /* Отступы для персонажей */
+    position: relative;
+}
+
+.sprite {
+    width: 64px;
+    height: 64px;
+    background-size: cover;
+    image-rendering: pixelated; /* Чтобы пиксели были четкими при зуме */
+}
+
+/* Просто цветные квадраты пока нет картинок */
+.hero { background-color: #3b8; box-shadow: 4px 4px 0 #000; }
+.enemy { background-color: #d44; box-shadow: -4px 4px 0 #000; }
+
+/* --- UI ПАНЕЛЬ --- */
+.ui-panel {
+    flex: 1; /* Занимает 1/3 экрана */
+    background: #000;
+    border-top: 4px solid #fff;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; /* Статы | Лог | Кнопки */
+    gap: 10px;
+    padding: 15px;
+    color: white;
+}
+
+/* Полоски здоровья */
+.bar-container {
+    width: 100%;
+    height: 10px;
+    background: #444;
+    border: 2px solid #fff;
+    margin-top: 5px;
+}
+.hp-bar {
+    height: 100%;
+    background: #f00; /* Красный цвет жизни */
+    transition: width 0.5s ease-out; /* Плавное уменьшение */
+}
+
+/* Лог боя */
+.dialog-box {
+    border: 2px solid #fff;
+    padding: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-y: auto;
+}
+
+/* Кнопки */
+.action-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.btn {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    font-family: inherit;
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+}
+.btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* --- АНИМАЦИИ --- */
+
+/* Анимация удара (тряска) */
+@keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, 0); }
+    75% { transform: translate(5px, 0); }
+    100% { transform: translate(0, 0); }
+}
+
+.shake-anim {
+    animation: shake 0.3s;
+}
+
+/* Анимация урона (вылетающий текст) */
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-50px); }
+}
+
+.damage-text {
+    position: absolute;
+    color: yellow;
+    font-size: 20px;
+    top: -20px;
+    left: 20px;
+    animation: floatUp 1s forwards;
+}
